@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Assumed Data Model
+    // ===============================================================
+    //
+    // Collection: memories
+    // Document ID: {userId}
+    // Fields:
+    //   - userId: string (required)
+    //   - memories: list of objects {content: string, timestamp: string}
+    //   - lastInteraction: string (ISO date)
+    //
+    // ===============================================================
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function isValidMemory(data) {
+      return data.userId is string && 
+             data.userId.size() > 0 &&
+             data.userId.size() < 128 &&
+             (data.memories is list || !('memories' in data)) &&
+             (data.lastInteraction is string || !('lastInteraction' in data));
+    }
+
+    match /memories/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidMemory(request.resource.data);
+      allow update: if isOwner(userId) && isValidMemory(request.resource.data);
+      allow delete: if isOwner(userId);
+    }
+  }
+}

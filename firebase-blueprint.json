@@ -1,0 +1,37 @@
+{
+  "entities": {
+    "UserMemory": {
+      "title": "UserMemory",
+      "description": "Stores conversation snippets and user preferences for long-term memory.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "The unique ID of the user."
+        },
+        "memories": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "content": { "type": "string" },
+              "timestamp": { "type": "string", "format": "date-time" }
+            }
+          },
+          "description": "List of key facts or conversation summaries."
+        },
+        "lastInteraction": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId"]
+    }
+  },
+  "firestore": {
+    "/memories/{userId}": {
+      "schema": "UserMemory",
+      "description": "User-specific memory document."
+    }
+  }
+}

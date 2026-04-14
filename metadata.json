@@ -1,0 +1,6 @@
+{
+  "name": "Luna: Sassy Voice AI",
+  "description": "A young, confident, witty, and flirty AI voice assistant powered by Gemini Live. Purely voice-to-voice interaction with a distinct personality.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["voice-to-voice", "real-time", "function-calling"]
+}
